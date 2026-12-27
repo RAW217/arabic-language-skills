@@ -47,7 +47,8 @@
 <textarea id="f-msg" name="message" rows="5" maxlength="3000" required aria-describedby="e-msg"></textarea>
 <p class="err" id="e-msg" hidden>اكتب اقتراحك أولًا.</p>
 <label for="f-contact">البريد الإلكتروني أو رقم الهاتف (اختياري)</label>
-<input id="f-contact" name="contact" type="text" maxlength="120" autocomplete="off" spellcheck="false" dir="auto">
+<input id="f-contact" name="contact" type="text" maxlength="120" autocomplete="off" spellcheck="false" dir="auto" aria-describedby="h-contact">
+<p class="help" id="h-contact">اكتبه إذا أردت ردًا، ولن يظهر في الموقع.</p>
 <input class="hp" type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true">
 <button class="btn" type="submit">أرسل الاقتراح</button>
 <p class="state" id="sstate" role="status"></p>
