@@ -1,12 +1,13 @@
 /* تصميم «دفتر المراجعة»: خلفية هادئة، بطاقات بيضاء، أزرق للعناوين وأخضر للتقدم */
-:root{color-scheme:light dark;
---bg:light-dark(#f5f7f6,#0f1514);--surface:light-dark(#fff,#17201e);--ink:light-dark(#15211e,#e4ece9);--muted:light-dark(#566661,#9db0aa);--line:light-dark(#d9e1de,#2b3835);
---accent:light-dark(#0f6b5c,#4fc2a8);--accent-soft:light-dark(#e2f0ec,#16332d);--good:light-dark(#1f7a3f,#5fcf86);--good-soft:light-dark(#e3f3e8,#17321f);--bad:light-dark(#b3261e,#ff8a80);--bad-soft:light-dark(#fbe6e4,#3a1c1a);
---title:light-dark(#4338ca,#a5b4fc);--head:light-dark(#1d4ed8,#7fb0ff);--num:light-dark(#c2410c,#fb923c);--text:light-dark(#1e293b,#e2e8f0);--term:light-dark(#0f766e,#5eead4);--th-bg:light-dark(#e8edff,#1d2347);--th:light-dark(#3730a3,#c7d2fe);
---key-bg:light-dark(#fff7e6,#2b2112);--key-line:light-dark(#d97706,#f59e0b);--key-h:light-dark(#b45309,#fbbf24);--ex:light-dark(#7c3aed,#c4b5fd);--ex-bg:light-dark(#f6f1ff,#211a36);--q:light-dark(#1e3a8a,#bfdbfe);
+:root{color-scheme:light;
+--bg:#f5f7f6;--surface:#fff;--ink:#15211e;--muted:#566661;--line:#d9e1de;
+--accent:#0f6b5c;--accent-soft:#e2f0ec;--good:#1f7a3f;--good-soft:#e3f3e8;--bad:#b3261e;--bad-soft:#fbe6e4;
+--title:#4338ca;--head:#1d4ed8;--num:#c2410c;--text:#1e293b;--term:#0f766e;--th-bg:#e8edff;--th:#3730a3;
+--key-bg:#fff7e6;--key-line:#d97706;--key-h:#b45309;--ex:#7c3aed;--ex-bg:#f6f1ff;--q:#1e3a8a;
 --f-display:"Readex Pro","IBM Plex Sans Arabic",system-ui,sans-serif;--f-body:"IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
 --ease:cubic-bezier(.23,1,.32,1);--gut:max(16px,env(safe-area-inset-left),env(safe-area-inset-right));--top:calc(58px + env(safe-area-inset-top))}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1514;--surface:#17201e;--ink:#e4ece9;--muted:#9db0aa;--line:#2b3835;--accent:#4fc2a8;--accent-soft:#16332d;--good:#5fcf86;--good-soft:#17321f;--bad:#ff8a80;--bad-soft:#3a1c1a;--title:#a5b4fc;--head:#7fb0ff;--num:#fb923c;--text:#e2e8f0;--term:#5eead4;--th-bg:#1d2347;--th:#c7d2fe;--key-bg:#2b2112;--key-line:#f59e0b;--key-h:#fbbf24;--ex:#c4b5fd;--ex-bg:#211a36;--q:#bfdbfe;}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1514;--surface:#17201e;--ink:#e4ece9;--muted:#9db0aa;--line:#2b3835;--accent:#4fc2a8;--accent-soft:#16332d;--good:#5fcf86;--good-soft:#17321f;--bad:#ff8a80;--bad-soft:#3a1c1a;--title:#a5b4fc;--head:#7fb0ff;--num:#fb923c;--text:#e2e8f0;--term:#5eead4;--th-bg:#1d2347;--th:#c7d2fe;--key-bg:#2b2112;--key-line:#f59e0b;--key-h:#fbbf24;--ex:#c4b5fd;--ex-bg:#211a36;--q:#bfdbfe;}
 *{box-sizing:border-box}
 html{scroll-padding-top:calc(var(--top) + 72px);-webkit-text-size-adjust:100%;scrollbar-color:var(--line) var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.8 var(--f-body);overflow-wrap:break-word;-webkit-tap-highlight-color:transparent}
@@ -20,7 +21,8 @@ h2:focus{outline:none}
 [hidden]{display:none!important}
 .skip{position:absolute;inset-inline-start:16px;top:-80px;background:var(--accent);color:var(--surface);padding:10px 16px;z-index:40;border-radius:0 0 8px 8px}.skip:focus{top:0}
 /* الشريط العلوي */
-.bar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.bar{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+@supports (color:color-mix(in srgb,red,blue)){.bar{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);}}
 .bar .in{max-width:1180px;margin:auto;height:57px;padding-inline:var(--gut);display:flex;align-items:center;gap:10px}
 .home{font:600 18px/1.3 var(--f-display);color:var(--ink);text-decoration:none;padding-block:10px;margin-inline-end:auto}
 .bar nav{display:flex;gap:4px}
